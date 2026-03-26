@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Diagrama de Proceso Dynmo</title>
+
+<style>
+body {
+    margin: 0;
+    background: #020617;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin: 20px;
+}
+
+svg {
+    background: #020617;
+}
+
+/* Bloques */
+.process {
+    fill: #1e293b;
+    stroke: #22c55e;
+    stroke-width: 2;
+}
+
+.subprocess {
+    fill: #334155;
+    stroke: #38bdf8;
+    stroke-width: 2;
+}
+
+text {
+    fill: white;
+    font-size: 13px;
+    text-anchor: middle;
+}
+
+/* Flechas */
+line {
+    stroke: white;
+    stroke-width: 2;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Diagrama de Proceso - Tienda Dynmo</h1>
+
+<svg width="1100" height="700">
+
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+<polygon points="0,0 10,5 0,10" fill="white"/>
+</marker>
+</defs>
+
+<!-- ETAPA 1 -->
+<rect x="50" y="250" width="200" height="80" rx="10" class="process"/>
+<text x="150" y="285">Autenticación</text>
+<text x="150" y="305">Login / Registro</text>
+
+<!-- ETAPA 2 -->
+<rect x="300" y="250" width="200" height="80" rx="10" class="process"/>
+<text x="400" y="285">Gestión del Sistema</text>
+<text x="400" y="305">Menú Principal</text>
+
+<!-- ETAPA 3 -->
+<rect x="550" y="150" width="200" height="80" rx="10" class="subprocess"/>
+<text x="650" y="185">Ventas</text>
+
+<rect x="550" y="250" width="200" height="80" rx="10" class="subprocess"/>
+<text x="650" y="285">Inventario</text>
+
+<rect x="550" y="350" width="200" height="80" rx="10" class="subprocess"/>
+<text x="650" y="385">Usuarios</text>
+
+<!-- ETAPA 4 -->
+<rect x="800" y="250" width="200" height="80" rx="10" class="process"/>
+<text x="900" y="285">Base de Datos</text>
+<text x="900" y="305">Guardar / Consultar</text>
+
+<!-- CONEXIONES -->
+<line x1="250" y1="290" x2="300" y2="290" marker-end="url(#arrow)"/>
+<line x1="500" y1="290" x2="550" y2="190" marker-end="url(#arrow)"/>
+<line x1="500" y1="290" x2="550" y2="290" marker-end="url(#arrow)"/>
+<line x1="500" y1="290" x2="550" y2="390" marker-end="url(#arrow)"/>
+
+<line x1="750" y1="190" x2="800" y2="290" marker-end="url(#arrow)"/>
+<line x1="750" y1="290" x2="800" y2="290" marker-end="url(#arrow)"/>
+<line x1="750" y1="390" x2="800" y2="290" marker-end="url(#arrow)"/>
+
+</svg>
+
+</body>
+</html>
